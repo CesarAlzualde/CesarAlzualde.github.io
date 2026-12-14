@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cesar Alzualde · Desarrollador Full-Stack</title>
+<meta name="claude:search" content="Portafolio personal de una sola página de un desarrollador full-stack. Muestra proyectos, habilidades, formación y contacto en tarjetas sobre fondo claro con cabecera azul oscuro. Es una página de presentación tipo CV en línea.">
+<meta name="description" content="Portafolio de Cesar Alzualde, ingeniero de sistemas y desarrollador full-stack con TypeScript, Node.js y PostgreSQL.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #5b6478;
+    --line: #e3e6ee;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f2;
+    --hero: #13203a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero {
+    background: var(--hero);
+    color: #fff;
+    padding: 56px 0 44px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 2.2rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .hero .role { margin: 0 0 14px; font-size: 1.1rem; color: #9fe3d9; font-weight: 600; }
+  .hero .where { margin: 0 0 24px; color: #c9d1e3; font-size: 0.95rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid #3a4a6b;
+    color: #fff;
+  }
+  .btn.primary { background: #14b8a6; border-color: #14b8a6; color: #0b1a2e; }
+
+  nav.jump {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  nav.jump .wrap { display: flex; gap: 18px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; white-space: nowrap; }
+  nav.jump a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+
+  section { padding: 40px 0 8px; }
+  h2 { font-size: 1.35rem; margin: 0 0 16px; }
+  h3 { font-size: 1.1rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+  .card ul { margin: 8px 0 12px; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); margin: 4px 0 12px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; padding: 0; list-style: none; }
+  .chips li {
+    background: var(--accent-soft);
+    color: #0b4f49;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin: 0;
+  }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-size: 1.25rem; color: var(--accent); }
+  .stat span { font-size: 0.78rem; color: var(--muted); line-height: 1.3; display: block; }
+
+  .skills { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .skills .card { margin: 0; }
+  .skills h3 { font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .list li:last-child { border-bottom: 0; }
+  .list small { color: var(--muted); display: block; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.9rem; }
+  footer .card p { margin-bottom: 6px; }
+
+  @media (min-width: 700px) {
+    .hero h1 { font-size: 2.8rem; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Cesar Alzualde</h1>
+    <p class="role">Desarrollador Full-Stack · TypeScript, Node.js y PostgreSQL</p>
+    <p class="where">Ingeniero de Sistemas · Venezuela · Trabajo remoto · Desarrollo diario con Claude Code</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:Cesaralzualde1@gmail.com">Escríbeme</a>
+      <a class="btn" href="https://www.linkedin.com/in/cesar-alzualde-3158ba234" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/CesarAlzualde" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<nav class="jump">
+  <div class="wrap">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#formacion">Formación</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <p>Soy ingeniero de sistemas y construyo aplicaciones web full-stack con TypeScript, Node.js y PostgreSQL. Desarrollé en solitario Moorly, un CRM con pagos, endpoints de API, webhooks y procesos en segundo plano, llevando cada tarea de punta a punta: plan, código, pruebas automatizadas y entrega.</p>
+    <p>Programo a diario con Claude Code bajo un proceso disciplinado: especificaciones escritas, registro de decisiones con fecha, pruebas automatizadas y límites de seguridad explícitos para el agente. Documento en español lo que construyo.</p>
+    <p>Busco un puesto full-stack en un equipo de producto pequeño donde seguir entregando y aprendiendo.</p>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+
+    <article class="card">
+      <h3>Moorly · CRM multimódulo a medida</h3>
+      <div class="meta">2026 · Diseñado y desarrollado en solitario para un cliente · En producción · Código privado</div>
+      <img src="img/moorly-panel.png" alt="Panel del CRM de Moorly con cifras de un entorno de pruebas" loading="lazy" width="1280" height="860">
+      <p>Producto para una sola empresa con cuatro módulos: CRM, Marketing, Pagos e IA.</p>
+      <ul class="chips">
+        <li>Next.js 16</li><li>React 19</li><li>TypeScript estricto</li><li>Node.js</li><li>PostgreSQL (Supabase)</li><li>Stripe</li><li>Resend</li><li>Claude API</li><li>Vercel</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>1.747</b><span>pruebas unitarias (Vitest)</span></div>
+        <div class="stat"><b>437</b><span>pruebas de extremo a extremo (Playwright)</span></div>
+        <div class="stat"><b>+5.900</b><span>pruebas de base de datos (pgTAP)</span></div>
+      </div>
+      <ul>
+        <li><strong>Endpoints y pagos:</strong> rutas de API para webhooks de Stripe y Resend con verificación de firma, rutas programadas protegidas con secreto y un servidor MCP protegido con OAuth.</li>
+        <li><strong>Procesos asíncronos:</strong> envío de campañas de correo por lotes que se activa cada minuto con pg_cron y pg_net, con un cerrojo para una sola ejecución a la vez y reintentos con la misma clave de idempotencia para no enviar duplicados.</li>
+        <li><strong>Datos:</strong> PostgreSQL con migraciones versionadas, funciones de base de datos y autorización en tres capas (proxy de rutas, guardas de servidor y seguridad a nivel de fila), con cambios auditados.</li>
+        <li><strong>Calidad y entrega:</strong> workflows de GitHub Actions, incluido un pipeline de migraciones a producción con verificación previa (typecheck, lint y Vitest).</li>
+        <li><strong>IA aplicada:</strong> clasificación de leads con IA y correos generados por IA que esperan aprobación humana. Desarrollado con Claude Code bajo reglas escritas: sin push sin aprobación, sin credenciales en el chat y sin comandos destructivos contra producción.</li>
+      </ul>
+      <p class="meta" style="margin:0">La captura viene de un entorno de pruebas, sin datos reales. El código y los datos pertenecen al cliente, así que no se muestran aquí. Con gusto explico la arquitectura en una entrevista.</p>
+    </article>
+
+    <article class="card">
+      <h3>Smart Notes · Sistema de notas con IA</h3>
+      <div class="meta">2025 · Proyecto final de grado</div>
+      <img src="img/smart-notes.png" alt="Panel principal de Smart Notes con notas y etiquetas de ejemplo" loading="lazy" width="1280" height="720">
+      <p>Aplicación full-stack para gestionar notas con OCR, análisis de texto con IA y mapas de conocimiento.</p>
+      <ul class="chips">
+        <li>Flask</li><li>API REST</li><li>PostgreSQL</li><li>React (Vite)</li><li>JWT</li><li>Tesseract</li><li>Google Cloud Vision</li><li>Hugging Face</li><li>sentence-transformers</li><li>Neo4j</li>
+      </ul>
+      <ul>
+        <li>Autenticación con JWT y API REST completa.</li>
+        <li>OCR de imágenes y PDF con Tesseract o Google Cloud Vision.</li>
+        <li>Resumen y extracción de conceptos con modelos de Hugging Face y sentence-transformers.</li>
+        <li>Grafos de conocimiento con Neo4j y React Force Graph.</li>
+      </ul>
+      <p style="margin:0"><a href="https://github.com/CesarAlzualde/Smart-notes-" target="_blank" rel="noopener">Ver el código y la demo en GitHub</a></p>
+    </article>
+
+    <article class="card">
+      <h3>Sistema de Actividades para Condominio</h3>
+      <div class="meta">Aplicación de escritorio</div>
+      <p>Aplicación en Python con Tkinter para registrar actividades y asistencia, y generar reportes.</p>
+      <ul class="chips"><li>Python</li><li>Tkinter</li></ul>
+      <p style="margin:0"><a href="https://github.com/CesarAlzualde/Sistema-de-Actividades-para-Condominio" target="_blank" rel="noopener">Ver el código en GitHub</a></p>
+    </article>
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Lenguajes</h3>
+        <ul class="chips"><li>TypeScript (estricto)</li><li>JavaScript</li><li>SQL</li><li>Python</li><li>Java</li><li>C/C++ (académico)</li></ul>
+      </div>
+      <div class="card">
+        <h3>Backend y APIs</h3>
+        <ul class="chips"><li>Node.js</li><li>Next.js Route Handlers</li><li>Endpoints REST</li><li>Webhooks con verificación de firma</li><li>Zod</li><li>Servidor MCP con OAuth</li></ul>
+      </div>
+      <div class="card">
+        <h3>Bases de datos</h3>
+        <ul class="chips"><li>PostgreSQL</li><li>Seguridad a nivel de fila</li><li>pgTAP</li><li>Supabase</li><li>MySQL</li><li>MongoDB</li><li>Neo4j</li></ul>
+      </div>
+      <div class="card">
+        <h3>Frontend</h3>
+        <ul class="chips"><li>React 19</li><li>Next.js 16</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Vite</li><li>next-intl (inglés/español)</li></ul>
+      </div>
+      <div class="card">
+        <h3>Pruebas, CI y herramientas</h3>
+        <ul class="chips"><li>Vitest</li><li>Playwright</li><li>pgTAP</li><li>GitHub Actions</li><li>Git y GitHub</li><li>Supabase CLI</li><li>Vercel</li></ul>
+      </div>
+      <div class="card">
+        <h3>IA y servicios</h3>
+        <ul class="chips"><li>Claude Code (uso diario)</li><li>Claude API</li><li>MCP</li><li>Cursor</li><li>Hugging Face</li><li>PyTorch</li><li>TensorFlow</li><li>Stripe</li><li>Resend</li><li>pg_cron y pg_net</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <h2>Formación y certificados</h2>
+    <div class="card">
+      <ul class="list">
+        <li><strong>Ingeniería de Sistemas</strong><small>Universidad Santa María, Caracas · 2017 – 2025</small></li>
+        <li><strong>Building with the Claude API</strong><small>Anthropic · nov 2026</small></li>
+        <li><strong>Claude Code in Action</strong><small>Anthropic · sep 2026</small></li>
+        <li><strong>MongoDB: Core Concepts and Architecture, Aggregation Fundamentals, Indexing Design Fundamentals, Search with MongoDB, Securing MongoDB Atlas Networking</strong><small>MongoDB · oct – nov 2026 · 5 credenciales</small></li>
+        <li><strong>PostgreSQL, Nivel I</strong><small>Certificado</small></li>
+        <li><strong>Inteligencia Artificial para todos: domina las bases</strong><small>edX · certificado verificado</small></li>
+        <li><strong>Java Standard Edition, Niveles 1 a 4, y Java Enterprise Edition, Niveles I y II</strong><small>Uneweb Instituto · sep 2023</small></li>
+        <li><strong>Inglés B2 Upper Intermediate (MCER)</strong><small>Academia de Inglés Rápido · 600 horas · oct 2025 – sep 2026</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    <div class="card">
+      <h3>Analista de Soporte IT · Aerocav</h3>
+      <div class="meta">oct 2026 – dic 2026 · Contrato temporal</div>
+      <p style="margin:0">Resolví 62 incidencias en dos meses, en remoto y en sitio, incluidas fallas de impresión conectada a SAP. Preparé equipos con instalación de Windows y VPN para acceso remoto seguro, instalé cableado de red y gestioné la comunicación de incidentes con los usuarios hasta su resolución.</p>
+    </div>
+    <div class="card">
+      <h3>Idiomas</h3>
+      <p style="margin:0">Español nativo · Inglés B2 Upper Intermediate (MCER), escrito alto</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <h2 style="color:var(--ink)">Contacto</h2>
+    <div class="card">
+      <p><strong>Correo:</strong> <a href="mailto:Cesaralzualde1@gmail.com">Cesaralzualde1@gmail.com</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/cesar-alzualde-3158ba234" target="_blank" rel="noopener">linkedin.com/in/cesar-alzualde-3158ba234</a></p>
+      <p style="margin:0"><strong>GitHub:</strong> <a href="https://github.com/CesarAlzualde" target="_blank" rel="noopener">github.com/CesarAlzualde</a></p>
+    </div>
+    <p>© 2026 Cesar Alzualde</p>
+  </div>
+</footer>
+
+</body>
+</html>
